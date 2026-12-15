@@ -9,8 +9,8 @@ index.html          ページ構造、フィルター、画像未設定時のSVG
 css/style.css       配色、レイアウト、レスポンシブ表示、動きの設定
 js/projects.js      作品データ（配列順に掲載）
 js/main.js          作品一覧、絞り込み、詳細表示
-js/hero.js          ヒーローのポインター追従
-assets/images/      作品とAboutのJPEG、ヒーローのhero.svg
+js/hero.js          ポインターに応じた造形物の影の調整
+assets/images/      作品とAboutのJPEG、ヒーローのhero-sculpture.webp
 AGENTS.md           開発方針と確認項目
 ```
 

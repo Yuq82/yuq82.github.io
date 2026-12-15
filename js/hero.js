@@ -1,17 +1,34 @@
 export function setupHero(hero) {
-  if (!matchMedia("(pointer:fine) and (prefers-reduced-motion:no-preference)").matches) return;
+  const motion = matchMedia("(pointer:fine) and (prefers-reduced-motion:no-preference)");
 
-  function move(x, y) {
-    hero.style.setProperty("--x", x + "px");
-    hero.style.setProperty("--y", y + "px");
+  function shiftShadow(x, y) {
+    hero.style.setProperty("--shadow-x", x + "px");
+    hero.style.setProperty("--shadow-y", (14 + y) + "px");
   }
 
-  hero.addEventListener("pointermove", event => {
+  function followPointer(event) {
     const rect = hero.getBoundingClientRect();
-    move(
-      ((event.clientX - rect.left) / rect.width - 0.5) * 28,
-      ((event.clientY - rect.top) / rect.height - 0.5) * 22,
+    shiftShadow(
+      ((event.clientX - rect.left) / rect.width - 0.5) * -16,
+      ((event.clientY - rect.top) / rect.height - 0.5) * -10,
     );
-  });
-  hero.addEventListener("pointerleave", () => move(0, 0));
+  }
+
+  function reset() {
+    shiftShadow(0, 0);
+  }
+
+  function syncMotion() {
+    if (motion.matches) {
+      hero.addEventListener("pointermove", followPointer);
+      hero.addEventListener("pointerleave", reset);
+    } else {
+      hero.removeEventListener("pointermove", followPointer);
+      hero.removeEventListener("pointerleave", reset);
+      reset();
+    }
+  }
+
+  motion.addEventListener("change", syncMotion);
+  syncMotion();
 }
