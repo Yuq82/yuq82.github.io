@@ -13,6 +13,10 @@ export const projects = [
     "category": "Robotics / Prototyping",
     "filter": "engineering",
     "description": "SO-101と3Dプリンターを活用した外科手技の実験的な制作。",
+    "link": {
+      "text": "SO-101",
+      "url": "https://huggingface.co/docs/lerobot/so101"
+    },
     "image": "assets/images/robot.jpg"
   },
   {

@@ -27,6 +27,18 @@ a {
   text-decoration: none;
 }
 
+a.external::after {
+  content: "↗";
+  margin-inline-start: .2em;
+  font-size: .8em;
+  vertical-align: .12em;
+}
+
+a.external:hover,
+a.external:focus-visible {
+  color: var(--accent);
+}
+
 a:focus-visible,button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 5px;

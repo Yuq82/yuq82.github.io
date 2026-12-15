@@ -27,13 +27,28 @@ function createVisual(project) {
   return visual;
 }
 
+function createDescription({ description, link }) {
+  const paragraph = element("p", description);
+  if (!link || !description.includes(link.text)) return paragraph;
+
+  const anchor = element("a", link.text, "external");
+  anchor.href = link.url;
+  anchor.target = "_blank";
+  anchor.rel = "noopener noreferrer";
+  const start = description.indexOf(link.text);
+  paragraph.replaceChildren(
+    description.slice(0, start), anchor, description.slice(start + link.text.length),
+  );
+  return paragraph;
+}
+
 function openProject(project, button) {
   lastWork = button;
   document.querySelector("#detail-body").replaceChildren(
     element("span", project.id + " / " + project.category, "small"),
     element("h2", project.title),
     createVisual(project),
-    element("p", project.description),
+    createDescription(project),
   );
   detail.showModal();
 }
